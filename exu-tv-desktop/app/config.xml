@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://webosflux.com/xupertv" version="1.24.4" viewmodes="maximized">
+    <tizen:application id="XuperTVapp.XuperTV" package="XuperTVapp" required_version="3.0"/>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <feature name="http://tizen.org/feature/web.service"/>
+    <icon src="images/icon_3d_v2.png"/>
+    <name>TizenXuperTV</name>
+    <description>XuperTV port for Samsung Tizen TV</description>
+    <author href="https://webosflux.com" email="dev@webosflux.com">TizenXuperTV</author>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.audio"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.display"/>
+    <tizen:privilege name="http://tizen.org/privilege/filesystem.read"/>
+    <tizen:privilege name="http://tizen.org/privilege/filesystem.write"/>
+    <tizen:privilege name="http://tizen.org/privilege/unlimitedstorage"/>
+    <tizen:privilege name="http://tizen.org/privilege/network.public"/>
+    <tizen:privilege name="http://developer.samsung.com/privilege/network.public"/>
+    <tizen:privilege name="http://tizen.org/privilege/network.get"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:privilege name="http://developer.samsung.com/privilege/avplay"/>
+    <tizen:privilege name="http://developer.samsung.com/privilege/network.securesocket"/>
+    <tizen:privilege name="http://developer.samsung.com/privilege/productinfo"/>
+    <tizen:service id="XuperTVapp.NetProxyService" type="ui" auto-restart="false" on-boot="false">
+        <tizen:content src="services/net-proxy-service.js"/>
+        <tizen:name>TizenXuper Net Proxy Service</tizen:name>
+        <tizen:icon src="images/icon_3d_v2.png"/>
+        <tizen:description>Local HTTP/HTTPS proxy service for direct TV requests without CORS restrictions</tizen:description>
+        <tizen:category name="http://tizen.org/category/service"/>
+    </tizen:service>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+    <tizen:content-security-policy>default-src * 'unsafe-inline' 'unsafe-eval' data: blob: http: https:; media-src * http: https: blob: data:; img-src * http: https: data: blob: 'unsafe-inline';</tizen:content-security-policy>
+    <tizen:allow-navigation>*</tizen:allow-navigation>
+    <access origin="*" subdomains="true"/>
+</widget>

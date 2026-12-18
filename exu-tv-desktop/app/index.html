@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>XuperTV</title>
+  <style>
+    #xuper-splash { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, #12151e 0%, #07080b 100%); transition: opacity 0.35s ease-out;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    #xuper-splash.is-hiding { opacity: 0; pointer-events: none; }
+    .xs-logo { width: 200px; height: 200px; object-fit: cover; border-radius: 44px; border: 2px solid rgba(56, 189, 248, 0.35); }
+    .xs-title { margin-top: 24px; font-size: 48px; font-weight: 900; letter-spacing: 2px; }
+html.text-md .xs-title { font-size: 51px; }
+html.text-lg .xs-title { font-size: 55px; }
+    .xs-tizen { color: #38bdf8; } .xs-xuper { color: #ffffff; margin-left: 6px; } .xs-tv { color: #a855f7; margin-left: 8px; }
+    .xs-bar { position: relative; margin-top: 34px; width: 340px; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .xs-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 4%; border-radius: 6px; background: linear-gradient(90deg, #38bdf8, #a855f7);
+      transition: width 0.45s ease-out; }
+    .xs-status { margin-top: 18px; font-size: 20px; color: rgba(255, 255, 255, 0.65); }
+html.text-md .xs-status { font-size: 22px; }
+html.text-lg .xs-status { font-size: 24px; }
+    .xs-version { position: absolute; bottom: 34px; font-size: 15px; color: rgba(255, 255, 255, 0.35); letter-spacing: 1px; }
+html.text-md .xs-version { font-size: 17px; }
+html.text-lg .xs-version { font-size: 20px; }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+  <link rel="stylesheet" href="./assets/style-CdV1fa07.css">
+</head>
+<body style="margin:0;padding:0;background:#080b11;color:#fff;overflow:hidden;width:100%;height:100%;user-select:none;-webkit-user-select:none;">
+  <!-- Splash: plain HTML so it shows before any script loads; React removes it when the catalog is ready -->
+  <div id="xuper-splash">
+    <img class="xs-logo" src="assets/logo_3d.png" alt="">
+    <div class="xs-title"><span class="xs-tizen">TIZEN</span><span class="xs-xuper">XUPER</span><span class="xs-tv">TV</span></div>
+    <div class="xs-bar"><div class="xs-fill"></div></div>
+    <div class="xs-status">Cargando aplicación…</div>
+    <div class="xs-version">v1.24.4</div>
+  </div>
+  <div id="root"></div>
+<script>window.__XUPER_SCRIPTS=["js/hls.min.js","js/crypto-js.min.js","js/crypto-js-legacy.js","js/xuper-server-client.js","js/xuper-catalog-session.js","js/tizen-bridge.js","js/magis-client.js","data/catalog.js","assets/index-nQ5p3HHd.js"];window.__XUPER_STYLES=["assets/style-CdV1fa07.css"];window.__XUPER_PACKAGED="1.24.4";</script>
+<script src="js/boot.js"></script>
+<!-- Escritorio: adapta el reproductor VOD (AVPlay) a <video> + hls.js + proxy local -->
+<script src="js/browser-playback.js"></script>
+</body>
+</html>

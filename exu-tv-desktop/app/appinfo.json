@@ -1,0 +1,13 @@
+{
+  "id": "com.tizenxuper.tv",
+  "version": "1.24.4",
+  "vendor": "TizenXuper",
+  "type": "web",
+  "main": "index.html",
+  "title": "WebOSExu TV",
+  "icon": "webos_icon_80.png",
+  "largeIcon": "webos_icon_130.png",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "requiredACG": []
+}

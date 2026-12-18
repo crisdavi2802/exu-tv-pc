@@ -1,0 +1,64 @@
+{
+  "appId": "com.webosflux.exutv.desktop",
+  "productName": "Exu TV",
+  "asar": true,
+  "files": [
+    "main.js",
+    "preload.js",
+    "proxy.js",
+    "app/**/*",
+    "package.json"
+  ],
+  "asarUnpack": [
+    "node_modules/ffmpeg-static/**"
+  ],
+  "directories": {
+    "output": "dist"
+  },
+  "linux": {
+    "target": [
+      "AppImage",
+      "deb",
+      "pacman",
+      "rpm"
+    ],
+    "category": "AudioVideo",
+    "icon": "app/icon.png",
+    "desktop": {
+      "entry": {
+        "StartupWMClass": "exu-tv"
+      }
+    },
+    "synopsis": "Exu TV - cliente de TV para escritorio (adaptado de webOS)",
+    "description": "Exu TV para escritorio (Windows y Linux), adaptado del IPK webOS com.tizenxuper.tv.",
+    "maintainer": "Cristian David Giraldo"
+  },
+  "appImage": {},
+  "deb": {
+    "depends": [
+      "ffmpeg",
+      "libnotify4",
+      "libnss3",
+      "libxss1",
+      "libxtst6"
+    ],
+    "priority": "optional"
+  },
+  "rpm": {
+    "depends": [
+      "ffmpeg",
+      "libnotify",
+      "nss",
+      "libXScrnSaver",
+      "libXtst"
+    ]
+  },
+  "pacman": {
+    "depends": [
+      "ffmpeg",
+      "libnotify",
+      "nss",
+      "libxtst"
+    ]
+  }
+}

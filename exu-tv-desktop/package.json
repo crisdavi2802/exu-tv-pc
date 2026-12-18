@@ -1,0 +1,109 @@
+{
+  "name": "exu-tv-desktop",
+  "productName": "Exu TV",
+  "version": "1.24.4",
+  "description": "Exu TV (IPK webOS) adaptado a escritorio con Electron: Windows y Linux",
+  "main": "main.js",
+  "type": "commonjs",
+  "author": {
+  "name": "Cristian David Giraldo",
+  "email": "cristiandavidgiraldo@example.com"
+},
+"homepage": "https://github.com/crisdavi2802/exu-tv-pc",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "start:dev": "electron . --dev",
+    "pack": "electron-builder --dir",
+    "build": "electron-builder --win --config builder.win.json",
+    "build:win": "electron-builder --win --config builder.win.json",
+    "build:portable": "electron-builder --win portable --config builder.win.json",
+    "build:linux": "electron-builder --linux --config builder.linux.json",
+    "build:all": "npm run build:win && npm run build:linux",
+    "build:flathub": "echo \"Flathub requiere flatpak-builder en Linux: ver flathub/manifest.yml\""
+  },
+  "build": {
+    "appId": "com.webosflux.exutv.desktop",
+    "productName": "Exu TV",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "proxy.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "app/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Exu TV",
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "pacman",
+        "rpm"
+      ],
+      "category": "AudioVideo",
+      "icon": "app/icon.png",
+      "desktop": {
+        "entry": {
+          "StartupWMClass": "exu-tv"
+        }
+      },
+      "synopsis": "Exu TV - cliente de TV para escritorio (adaptado de webOS)",
+      "description": "Exu TV para escritorio (Windows y Linux), adaptado del IPK webOS com.tizenxuper.tv.",
+      "maintainer": "Cristian David Giraldo"
+    },
+    "appImage": {},
+    "deb": {
+      "depends": [
+        "ffmpeg",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6"
+      ],
+      "priority": "optional"
+    },
+    "rpm": {
+      "depends": [
+        "ffmpeg",
+        "libnotify",
+        "nss",
+        "libXScrnSaver",
+        "libXtst"
+      ]
+    },
+    "pacman": {
+      "depends": [
+        "ffmpeg",
+        "libnotify",
+        "nss",
+        "libxtst"
+      ]
+    }
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.0.12"
+  }
+}

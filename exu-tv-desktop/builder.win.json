@@ -1,0 +1,32 @@
+{
+  "appId": "com.webosflux.exutv.desktop",
+  "productName": "Exu TV",
+  "asar": true,
+  "files": [
+    "main.js",
+    "preload.js",
+    "proxy.js",
+    "app/**/*",
+    "package.json"
+  ],
+  "asarUnpack": [
+    "node_modules/ffmpeg-static/**"
+  ],
+  "directories": {
+    "output": "dist"
+  },
+  "win": {
+    "target": [
+      "nsis",
+      "portable"
+    ],
+    "icon": "app/icon.png"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "shortcutName": "Exu TV",
+    "perMachine": false
+  },
+  "linux": null
+}

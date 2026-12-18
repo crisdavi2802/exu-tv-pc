@@ -1,0 +1,34 @@
+id: com.webosflux.exutv.desktop
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: exu-tv
+rename-desktop-file: exu-tv.desktop
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --talk-name=org.freedesktop.notifications
+  - --talk-name=org.freedesktop.Flatpak.Service
+  - --unshare-all
+  - --share=network
+modules:
+  - name: exu-tv
+    buildsystem: simple
+    build-options:
+      install-append: |
+        install -Dm 0755 exu-tv /app/bin/exu-tv
+        install -Dm 0644 exu-tv.desktop /app/share/applications/exu-tv.desktop
+        install -Dm 0644 icon.png /app/share/icons/hicolor/256x256/apps/exu-tv.png
+    sources:
+      - type: file
+        url: https://github.com/crisdavi2802/Exu-TV-Windows/releases/download/v1.24.4/exu-tv-linux-x64.AppImage
+        sha256: TODO-REPLACE-AFTER-FIRST-BUILD
+      - type: file
+        path: exu-tv
+      - type: file
+        path: exu-tv.desktop
+      - type: file
+        path: icon.png

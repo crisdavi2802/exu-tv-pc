@@ -1,0 +1,14 @@
+{
+  "name": "xupertv-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "XuperTV (base webOS/Desktop 2.6.1) servido por HTTP para acceso desde navegador/IP",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:lan": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
