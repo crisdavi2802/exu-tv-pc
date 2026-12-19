@@ -101,8 +101,8 @@ npx electron-builder --linux dir --config builder.linux.json
 Artefactos esperados en `exu-tv-desktop/dist/`:
 
 ```
-Exu TV-1.24.4.AppImage
-exu-tv-desktop_1.24.4_amd64.deb
+Exu TV-1.26.3.AppImage
+exu-tv-desktop_1.26.3_amd64.deb
 latest-linux.yml            (metadatos del canal de actualización)
 linux-unpacked/             (binario sin empaquetar)
 ```
@@ -110,18 +110,18 @@ linux-unpacked/             (binario sin empaquetar)
 ## 5. Probar lo compilado
 
 ```bash
-chmod +x "dist/Exu TV-1.24.4.AppImage"
-./"dist/Exu TV-1.24.4.AppImage"
+chmod +x "dist/Exu TV-1.26.3.AppImage"
+./"dist/Exu TV-1.26.3.AppImage"
 
 # o el .deb
-sudo apt install ./dist/exu-tv-desktop_1.24.4_amd64.deb
-exu-tv-desktop        # o búscalo como "Exu TV" en el menú
+sudo apt install ./dist/exu-tv-desktop_1.26.3_amd64.deb
+exu-tv                # o búscalo como "Exu TV" en el menú
 ```
 
 Para depurar con consola visible:
 
 ```bash
-./"dist/Exu TV-1.24.4.AppImage" --dev
+./"dist/Exu TV-1.26.3.AppImage" --dev
 ```
 
 ## 6. Qué contiene el paquete

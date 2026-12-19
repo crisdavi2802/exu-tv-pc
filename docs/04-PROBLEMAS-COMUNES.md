@@ -134,7 +134,7 @@ no respondió. Prueba `curl http://127.0.0.1:8080/health`.
 
 ## App de escritorio: "Sin conexión con el servidor", "DNS bloqueado" o "Bloqueo DNS detectado"
 
-La app (Electron 1.24.4) enruta TODO el renderer por su proxy local
+La app (Electron 1.26.3) enruta TODO el renderer por su proxy local
 `http://127.0.0.1:2719`. `session.setProxy` hace que Chromium use `CONNECT` para
 HTTPS; si el proxy no implementa `CONNECT`, **todo el HTTPS falla**. El diagnóstico
 interno lo suele etiquetar como "bloqueo DNS", "filtro DNS" o "servidor inaccesible",

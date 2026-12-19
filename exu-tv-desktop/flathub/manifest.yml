@@ -3,32 +3,29 @@ runtime: org.freedesktop.Platform
 runtime-version: '24.08'
 sdk: org.freedesktop.Sdk
 command: exu-tv
-rename-desktop-file: exu-tv.desktop
 finish-args:
   - --share=ipc
+  - --share=network
   - --socket=fallback-x11
   - --socket=wayland
   - --socket=pulseaudio
   - --device=dri
-  - --talk-name=org.freedesktop.notifications
-  - --talk-name=org.freedesktop.Flatpak.Service
-  - --unshare-all
-  - --share=network
+  - --talk-name=org.freedesktop.Notifications
 modules:
   - name: exu-tv
     buildsystem: simple
-    build-options:
-      install-append: |
-        install -Dm 0755 exu-tv /app/bin/exu-tv
-        install -Dm 0644 exu-tv.desktop /app/share/applications/exu-tv.desktop
-        install -Dm 0644 icon.png /app/share/icons/hicolor/256x256/apps/exu-tv.png
+    build-commands:
+      - chmod +x exu-tv.AppImage
+      - ./exu-tv.AppImage --appimage-extract
+      - mkdir -p /app/exu-tv /app/bin /app/share/applications /app/share/icons/hicolor/512x512/apps
+      - cp -a squashfs-root/. /app/exu-tv/
+      - rm -f /app/exu-tv/exu-tv.desktop /app/exu-tv/exu-tv.png /app/exu-tv/.DirIcon
+      - ln -s /app/exu-tv/AppRun /app/bin/exu-tv
+      - install -Dm0644 squashfs-root/usr/share/icons/hicolor/512x512/apps/exu-tv.png /app/share/icons/hicolor/512x512/apps/com.webosflux.exutv.desktop.png
+      - sed -e 's|^Exec=.*|Exec=exu-tv %U|' -e 's|^Icon=.*|Icon=com.webosflux.exutv.desktop|' squashfs-root/exu-tv.desktop > /app/share/applications/com.webosflux.exutv.desktop.desktop
+      - chmod 0644 /app/share/applications/com.webosflux.exutv.desktop.desktop
     sources:
       - type: file
-        url: https://github.com/crisdavi2802/Exu-TV-Windows/releases/download/v1.24.4/exu-tv-linux-x64.AppImage
-        sha256: TODO-REPLACE-AFTER-FIRST-BUILD
-      - type: file
-        path: exu-tv
-      - type: file
-        path: exu-tv.desktop
-      - type: file
-        path: icon.png
+        url: https://github.com/crisdavi2802/exu-tv-pc/releases/download/1.26.3/exu-tv-1.26.3.AppImage
+        sha256: 77da1df866e8e5d4d29d9ade4ab64e612fd4d77ad444a0d58330902535c6a0ce
+        dest-filename: exu-tv.AppImage
