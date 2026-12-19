@@ -17,6 +17,11 @@ equipos modestos (decodificación por hardware, precarga de la ficha y bajo cons
 - `docs/` — notas de compilación, ejecución, inventario y problemas comunes.
 - `scripts/` — dependencias del sistema, compilación y ejecución en desarrollo.
 
+## Descargas
+
+Paquetes ya compilados (AppImage, deb, rpm, pacman y Flatpak):
+https://github.com/crisdavi2802/exu-tv-pc/releases
+
 ## Compilar
 
 ### 1. Dependencias del sistema
