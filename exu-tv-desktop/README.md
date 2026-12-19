@@ -1,7 +1,7 @@
 # Exu TV para escritorio (Windows / Linux)
 
-Adaptación a PC de la aplicación webOS **Exu TV** (`WebOSExuTV.ipk`, paquete
-`com.tizenxuper.tv`, versión 1.24.4) usando **Electron**.
+Adaptación independiente a PC de **Exu TV** usando **Electron** (versión 1.26.3).
+Proyecto original: https://exu-tv.pages.dev/
 
 El IPK no tiene código nativo: es un `data.tar.gz` con HTML, JS y CSS. Todo el
 trabajo de este proyecto es aportar las piezas que en el televisor pone el

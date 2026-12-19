@@ -36,18 +36,32 @@
       }
 
       var xhr = new XMLHttpRequest();
+      var timeoutMs = Math.max(1000, Math.min(12000, remaining));
+      var settled = false;
+      var guard = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        try { xhr.abort(); } catch (e) {}
+        reject(new Error('No se pudo contactar con el servidor del catálogo.'));
+      }, timeoutMs + 500);
+
       xhr.open('POST', BASE + path, true);
-      xhr.timeout = Math.max(1, Math.min(12000, remaining));
+      xhr.timeout = timeoutMs;
       xhr.setRequestHeader('Content-Type', 'application/json');
 
       try {
         xhr.setRequestHeader('Authorization', 'Bearer ' + deviceToken());
       } catch (error) {
+        settled = true;
+        clearTimeout(guard);
         reject(error);
         return;
       }
 
       xhr.onload = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(guard);
         var data;
         try {
           data = JSON.parse(xhr.responseText);
@@ -66,6 +80,9 @@
       };
 
       xhr.onerror = xhr.ontimeout = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(guard);
         reject(new Error('No se pudo contactar con el servidor del catálogo.'));
       };
       xhr.send(JSON.stringify(body));

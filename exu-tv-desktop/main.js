@@ -66,9 +66,25 @@ protocol.registerFileProtocol('xuper', (request, callback) => {
 });
 */
 
-// --- Bajo consumo de CPU (estilo Sup3rTB / LiquidGlass) ---
-app.disableHardwareAcceleration();
-app.commandLine.appendSwitch('disable-gpu-compositing');
+// --- Vídeo: aceleración por hardware ---
+// Antes se desactivaba del todo (disableHardwareAcceleration +
+// disable-gpu-compositing). El H264 1080p se decodificaba por CPU: el
+// <video> se quedaba en waiting/pausas y tiraba frames aunque el buffer
+// ya estuviera muy por delante. Se deja la GPU activa (VAAPI en Linux) y
+// EXU_DISABLE_HWACCEL=1 permite volver al modo antiguo si hiciera falta.
+if (process.env.EXU_DISABLE_HWACCEL === '1') {
+  app.disableHardwareAcceleration();
+  app.commandLine.appendSwitch('disable-gpu-compositing');
+} else {
+  app.commandLine.appendSwitch('ignore-gpu-blocklist');
+  if (process.platform === 'linux') {
+    // Chromium 156 renombro VaapiVideoDecoder a AcceleratedVideoDecodeLinuxGL
+    // (+ ZeroCopy): se pasan ambos nombres para no perder la decodificacion.
+    app.commandLine.appendSwitch('enable-features',
+      'VaapiVideoDecoder,VaapiVideoEncoder,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL');
+    app.commandLine.appendSwitch('enable-gpu-rasterization');
+  }
+}
 app.commandLine.appendSwitch('disable-dev-shm-usage');
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('disable-features', 'Translate,HardwareMediaKeyHandling');
